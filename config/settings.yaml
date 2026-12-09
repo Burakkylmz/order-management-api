@@ -1,0 +1,4 @@
+database:
+  url: "sqlite:///./data/order_management.db"
+  echo: false
+  busy_timeout_ms: 5000

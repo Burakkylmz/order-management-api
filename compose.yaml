@@ -1,0 +1,31 @@
+name: order-management-api
+
+services:
+  api:
+    build: .
+    image: order-management-api:local
+    ports:
+      # Reachable from this machine only. OMA_HOST_PORT can change the host port.
+      - "127.0.0.1:${OMA_HOST_PORT:-8000}:8000"
+    environment:
+      # Same OMA_ convention as the application settings ("__" separates levels).
+      OMA_DATABASE__URL: sqlite:////data/order_management.db
+      OMA_DATABASE__BUSY_TIMEOUT_MS: "5000"
+      OMA_DATABASE__ECHO: "false"
+    volumes:
+      - sqlite-data:/data
+    healthcheck:
+      # The slim image has no curl, so the check uses the Python interpreter.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:

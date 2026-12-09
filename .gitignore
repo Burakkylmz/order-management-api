@@ -1,0 +1,137 @@
+# =============================================================================
+# .gitignore - Order Management API
+# =============================================================================
+# Principles:
+#   * Ignore only generated, local-only or sensitive files.
+#   * Never use broad patterns that could hide source code, documentation,
+#     migrations, test fixtures or reproducibility files (uv.lock, etc.).
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Python bytecode, caches and temporary artifacts
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.ipynb_checkpoints/
+
+
+# -----------------------------------------------------------------------------
+# Virtual environments
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+.virtualenv/
+/env/
+/ENV/
+
+
+# -----------------------------------------------------------------------------
+# Environment variables and sensitive / machine-local configuration
+# -----------------------------------------------------------------------------
+# Ignore every .env file (.env, .env.local, .env.production, ...) ...
+.env
+.env.*
+# ... except the committed template that documents required variables.
+!.env.example
+
+# Machine-local YAML configuration overrides (may contain secrets).
+config/settings.local.yaml
+
+
+# -----------------------------------------------------------------------------
+# SQLite databases and companion files
+# -----------------------------------------------------------------------------
+# Only generated database files are ignored; the data/ directory itself
+# stays trackable (e.g. for a .gitkeep placeholder).
+*.db
+*.sqlite
+*.sqlite3
+*.db3
+# Write-ahead log, shared-memory and rollback-journal files
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+
+# -----------------------------------------------------------------------------
+# Testing and coverage
+# -----------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit.xml
+junit-*.xml
+test-results/
+test-reports/
+
+
+# -----------------------------------------------------------------------------
+# Static analysis caches
+# -----------------------------------------------------------------------------
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+
+# -----------------------------------------------------------------------------
+# Build and distribution artifacts
+# -----------------------------------------------------------------------------
+/build/
+/dist/
+/wheels/
+/.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+*.log
+*.log.*
+/logs/
+
+
+# -----------------------------------------------------------------------------
+# IDE and editor files
+# -----------------------------------------------------------------------------
+# Visual Studio Code (local settings)
+.vscode/
+# PyCharm / IntelliJ
+.idea/
+*.iml
+# Editor temporary / swap / backup files
+*.swp
+*.swo
+*~
+
+
+# -----------------------------------------------------------------------------
+# Operating system files
+# -----------------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
