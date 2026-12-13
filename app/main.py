@@ -12,6 +12,7 @@ from fastapi import APIRouter, FastAPI
 
 from app.bootstrap import build_container
 from app.infrastructure.configuration.settings import Settings, load_settings
+from app.infrastructure.error_reporting import describe_error
 from app.infrastructure.persistence.mappers.timestamp_mapper import Clock, utc_now
 from app.presentation.api.exception_handlers import register_exception_handlers
 from app.presentation.api.routers import (
@@ -31,8 +32,17 @@ def create_app(settings: Settings | None = None, *, clock: Clock = utc_now) -> F
     Without arguments the settings are loaded from the configuration files and
     the environment. Tests pass their own settings (and optionally a clock), so
     every application instance has its own database and no global state.
+
+    A failure raises ``RuntimeError`` without the original error, because the
+    server prints it and library messages can quote submitted values.
     """
-    container = build_container(settings or load_settings(), clock)
+    try:
+        container = build_container(settings or load_settings(), clock)
+    except Exception as exc:
+        raise RuntimeError(
+            f"Application startup failed [{describe_error(exc)}]. Check the "
+            "configuration files, the OMA_ variables and the database URL."
+        ) from None
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:

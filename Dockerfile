@@ -44,6 +44,7 @@ USER app
 VOLUME ["/data"]
 EXPOSE 8000
 
-# Apply the migrations, then replace the shell with Uvicorn so that it receives
-# the stop signal. The application is built by the existing factory.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000"]
+# Apply the migrations and run the seeder (a no-op unless OMA_SEED_ENABLED is true),
+# then replace the shell with Uvicorn so that it receives the stop signal. A failed
+# step stops the chain. The application is built by the existing factory.
+CMD ["sh", "-c", "alembic upgrade head && python -m app.seed && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000"]

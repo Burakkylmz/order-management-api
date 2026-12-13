@@ -1,0 +1,125 @@
+{
+  "dataset_version": "1",
+  "customers": [
+    {
+      "key": "cust-001",
+      "first_name": "Elif",
+      "last_name": "Kaya",
+      "email": "elif.kaya@example.com"
+    },
+    {
+      "key": "cust-002",
+      "first_name": "Mehmet",
+      "last_name": "Demir",
+      "email": "mehmet.demir@example.com"
+    },
+    {
+      "key": "cust-003",
+      "first_name": "Zeynep",
+      "last_name": "Şahin",
+      "email": "zeynep.sahin@example.com"
+    },
+    {
+      "key": "cust-004",
+      "first_name": "Emre",
+      "last_name": "Çelik",
+      "email": "emre.celik@example.com"
+    },
+    {
+      "key": "cust-005",
+      "first_name": "Selin",
+      "last_name": "Arslan",
+      "email": "selin.arslan@example.com"
+    },
+    {
+      "key": "cust-006",
+      "first_name": "Mert",
+      "last_name": "Doğan",
+      "email": "mert.dogan@example.com"
+    },
+    {
+      "key": "cust-007",
+      "first_name": "Deniz",
+      "last_name": "Aydın",
+      "email": "deniz.aydin@example.com"
+    },
+    {
+      "key": "cust-008",
+      "first_name": "Can",
+      "last_name": "Öztürk",
+      "email": "can.ozturk@example.com"
+    },
+    {
+      "key": "cust-009",
+      "first_name": "Ece",
+      "last_name": "Koç",
+      "email": "ece.koc@example.com"
+    },
+    {
+      "key": "cust-010",
+      "first_name": "Onur",
+      "last_name": "Kurt",
+      "email": "onur.kurt@example.com"
+    },
+    {
+      "key": "cust-011",
+      "first_name": "İrem",
+      "last_name": "Aksoy",
+      "email": "irem.aksoy@example.com"
+    },
+    {
+      "key": "cust-012",
+      "first_name": "Kerem",
+      "last_name": "Polat",
+      "email": "kerem.polat@example.com"
+    },
+    {
+      "key": "cust-013",
+      "first_name": "Merve",
+      "last_name": "Güneş",
+      "email": "merve.gunes@example.com"
+    },
+    {
+      "key": "cust-014",
+      "first_name": "Tolga",
+      "last_name": "Yıldız",
+      "email": "tolga.yildiz@example.com"
+    },
+    {
+      "key": "cust-015",
+      "first_name": "Büşra",
+      "last_name": "Erdem",
+      "email": "busra.erdem@example.com"
+    },
+    {
+      "key": "cust-016",
+      "first_name": "Hakan",
+      "last_name": "Taş",
+      "email": "hakan.tas@example.com"
+    },
+    {
+      "key": "cust-017",
+      "first_name": "Gizem",
+      "last_name": "Korkmaz",
+      "email": "gizem.korkmaz@example.com"
+    },
+    {
+      "key": "cust-018",
+      "first_name": "Serkan",
+      "last_name": "Bulut",
+      "email": "serkan.bulut@example.com"
+    },
+    {
+      "key": "cust-019",
+      "first_name": "Pınar",
+      "last_name": "Özkan",
+      "email": "pinar.ozkan@example.com"
+    },
+    {
+      "key": "cust-020",
+      "first_name": "Cem",
+      "last_name": "Yavuz",
+      "email": "cem.yavuz@example.com"
+    }
+  ]
+}

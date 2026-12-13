@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     )
 
     database: DatabaseSettings
+    seed_enabled: bool = False
 
     @classmethod
     def settings_customise_sources(

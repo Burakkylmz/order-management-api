@@ -12,6 +12,8 @@ services:
       OMA_DATABASE__URL: sqlite:////data/order_management.db
       OMA_DATABASE__BUSY_TIMEOUT_MS: "5000"
       OMA_DATABASE__ECHO: "false"
+      # On by default here, off by default outside Compose. An empty value is true.
+      OMA_SEED_ENABLED: "${OMA_SEED_ENABLED:-true}"
     volumes:
       - sqlite-data:/data
     healthcheck:

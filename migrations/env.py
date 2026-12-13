@@ -1,8 +1,9 @@
 from logging.config import fileConfig
 
-from alembic import context
+from alembic import context, util
 
 from app.infrastructure.configuration.settings import DatabaseSettings, load_settings
+from app.infrastructure.error_reporting import describe_error
 from app.infrastructure.persistence.database import create_db_engine
 from app.infrastructure.persistence.models import Base
 
@@ -52,7 +53,26 @@ def run_migrations_online() -> None:
         engine.dispose()
 
 
-if context.is_offline_mode():
-    run_migrations_offline()
-else:
-    run_migrations_online()
+def run_migrations() -> None:
+    """Run the requested mode. A failure never shows the original message.
+
+    Configuration, URL and database errors can quote submitted values. They are
+    replaced by a ``CommandError``, which the alembic command reports as one
+    ``FAILED:`` line with a non-zero exit code. ``from None`` keeps the original
+    out of a traceback as well.
+    """
+    try:
+        if context.is_offline_mode():
+            run_migrations_offline()
+        else:
+            run_migrations_online()
+    except util.CommandError:
+        raise  # Alembic's own message, for example an unknown revision
+    except Exception as exc:
+        raise util.CommandError(
+            f"Migration failed [{describe_error(exc)}]. Check the configuration "
+            "files, the OMA_ variables and the database."
+        ) from None
+
+
+run_migrations()

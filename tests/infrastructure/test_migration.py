@@ -8,7 +8,13 @@ from sqlalchemy import Engine, create_engine, inspect, text
 
 from app.infrastructure.persistence.models import Base
 
-EXPECTED_TABLES = {"customers", "products", "orders", "order_items"}
+EXPECTED_TABLES = {
+    "customers",
+    "products",
+    "orders",
+    "order_items",
+    "seed_executions",
+}
 
 
 def _table_names(url: str) -> set[str]:
@@ -19,7 +25,7 @@ def _table_names(url: str) -> set[str]:
         engine.dispose()
 
 
-def test_upgrade_creates_the_four_tables(
+def test_upgrade_creates_the_expected_tables(
     alembic_config: Config, database_url: str
 ) -> None:
     command.upgrade(alembic_config, "head")

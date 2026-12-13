@@ -4,6 +4,41 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Database seeding. It has been verified manually in a local Docker runtime. GitHub Actions verification: NOT VERIFIED.
+
+### Added
+
+- **Synthetic seed dataset** (version 1) in `config/seed/`: 20 customers, 30 products, 50 orders and 150 order items.
+- **Database seeder** that reuses the application services, writes everything in one transaction and never changes existing business data.
+- **Persistent execution marker** in the `seed_executions` table, with the states `COMPLETED` and `SKIPPED_EXISTING_DATA`.
+- **Seeding command** `python -m app.seed`, with exit code 0 for every expected outcome and 1 for a failure.
+- **Seeding control** with the `seed_enabled` setting (`OMA_SEED_ENABLED`), disabled by default.
+- **Automatic seeding with Docker Compose**, enabled there by default.
+- **Regression tests.** 728 automated tests, passing on Windows and Linux, with 99.38% line and 97.31% branch coverage measured on Windows.
+
+### Changed
+
+- The container now applies the migrations, runs seeding and then starts Uvicorn. A failed step stops the startup.
+- New Alembic revision `0002`. Version 1.0.0 cannot start on an upgraded database until it is downgraded to `0001`.
+- Startup failures are reported with setting names and error types instead of the original messages. A failed `alembic` command prints one `FAILED:` line.
+- The application factory `create_app()` raises `RuntimeError` for a startup failure instead of the original error.
+
+### Security
+
+- Configuration values, database URLs and credentials are no longer printed by the tested startup paths of Alembic and the application factory.
+- The seeding command does not log sensitive dataset values, such as unexpected record keys, property names or the dataset version.
+- Database exception chains are removed from the startup errors of Alembic, the seeding command and the application factory.
+
+### Known limitations
+
+- GitHub Actions verification is NOT VERIFIED: the workflow has not run these changes.
+- Docker runtime verification was manual and is not part of the automated tests.
+- The coverage measurement does not include the processes that tests start, such as the seeding command.
+- A security audit of request-time logging is outside the scope of this feature.
+- A downgrade to `0001` removes the execution marker, so an empty database can be seeded again.
+
 ## [1.0.0]
 
 First stable baseline. The release date is added when the version is published.

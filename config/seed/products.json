@@ -1,0 +1,220 @@
+{
+  "dataset_version": "1",
+  "products": [
+    {
+      "key": "prod-001",
+      "name": "Wireless Mouse",
+      "description": "Compact 2.4 GHz mouse with silent clicks.",
+      "price": "449.90",
+      "previous_price": "399.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-002",
+      "name": "Mechanical Keyboard",
+      "description": "Full-size keyboard with tactile switches.",
+      "price": "1899.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-003",
+      "name": "USB-C Charging Cable",
+      "description": "Braided 1.5 m cable for fast charging.",
+      "price": "149.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-004",
+      "name": "27-Inch Monitor",
+      "description": "QHD IPS display with a height adjustable stand.",
+      "price": "7499.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-005",
+      "name": "Aluminium Laptop Stand",
+      "description": "Foldable stand for 11 to 16 inch laptops.",
+      "price": "649.50",
+      "is_active": true
+    },
+    {
+      "key": "prod-006",
+      "name": "Noise Cancelling Headphones",
+      "description": "Over-ear wireless headphones with active noise cancelling.",
+      "price": "3299.00",
+      "previous_price": "3799.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-007",
+      "name": "Wired Earphones",
+      "description": "In-ear earphones with a 3.5 mm connector.",
+      "price": "199.90",
+      "is_active": false
+    },
+    {
+      "key": "prod-008",
+      "name": "1080p Webcam",
+      "description": "Full HD webcam with a built-in microphone.",
+      "price": "1149.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-009",
+      "name": "Portable SSD 1 TB",
+      "description": "Pocket-sized external drive with a USB-C port.",
+      "price": "2899.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-010",
+      "name": "Power Bank 20000 mAh",
+      "description": "High capacity battery with two output ports.",
+      "price": "899.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-011",
+      "name": "Bluetooth Speaker",
+      "description": "Water resistant speaker with 12 hours of playback.",
+      "price": "1249.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-012",
+      "name": "Smart Watch",
+      "description": "Fitness tracking watch with heart rate monitoring.",
+      "price": "4599.00",
+      "previous_price": "4199.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-013",
+      "name": "Stainless Steel Water Bottle",
+      "description": "Insulated 750 ml bottle.",
+      "price": "289.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-014",
+      "name": "Ceramic Coffee Mug",
+      "description": "Dishwasher safe 350 ml mug.",
+      "price": "129.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-015",
+      "name": "French Press",
+      "description": "Glass coffee maker for up to four cups.",
+      "price": "459.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-016",
+      "name": "Electric Kettle",
+      "description": "1.7 L kettle with automatic shut-off.",
+      "price": "799.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-017",
+      "name": "Filter Coffee Beans 1 kg",
+      "description": "Medium roast whole beans.",
+      "price": "689.00",
+      "previous_price": "579.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-018",
+      "name": "Cotton Bath Towel",
+      "description": "Soft 70 x 140 cm towel.",
+      "price": "249.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-019",
+      "name": "Scented Candle",
+      "description": "Soy wax candle with a vanilla scent.",
+      "price": "179.50",
+      "is_active": false
+    },
+    {
+      "key": "prod-020",
+      "name": "LED Desk Lamp",
+      "description": "Dimmable lamp with three colour temperatures.",
+      "price": "549.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-021",
+      "name": "A5 Dotted Notebook",
+      "description": "Hardcover notebook with 192 pages.",
+      "price": "94.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-022",
+      "name": "Gel Pen Set",
+      "description": "Ten fine tip pens in assorted colours.",
+      "price": "84.50",
+      "is_active": true
+    },
+    {
+      "key": "prod-023",
+      "name": "Ergonomic Office Chair",
+      "description": "Mesh back chair with adjustable lumbar support.",
+      "price": "6999.00",
+      "previous_price": "6499.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-024",
+      "name": "Standing Desk",
+      "description": "Electric desk with adjustable height, 140 x 70 cm.",
+      "price": "11999.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-025",
+      "name": "Backpack 25 L",
+      "description": "Water repellent backpack with a laptop compartment.",
+      "price": "1099.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-026",
+      "name": "Running Shoes",
+      "description": "Lightweight road running shoes.",
+      "price": "2499.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-027",
+      "name": "Yoga Mat",
+      "description": "Non-slip 6 mm exercise mat.",
+      "price": "399.90",
+      "is_active": true
+    },
+    {
+      "key": "prod-028",
+      "name": "Adjustable Dumbbell Set",
+      "description": "Pair of dumbbells from 2.5 to 24 kg.",
+      "price": "4999.00",
+      "is_active": true
+    },
+    {
+      "key": "prod-029",
+      "name": "DVD Player",
+      "description": "Discontinued disc player with HDMI output.",
+      "price": "1299.00",
+      "is_active": false
+    },
+    {
+      "key": "prod-030",
+      "name": "MP3 Player",
+      "description": "Discontinued portable music player with 8 GB storage.",
+      "price": "749.90",
+      "is_active": false
+    }
+  ]
+}
