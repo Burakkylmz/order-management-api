@@ -5,6 +5,7 @@ them on to the domain and the services.
 """
 
 import json
+import re
 from collections.abc import Callable
 from decimal import Decimal
 from pathlib import Path
@@ -211,7 +212,11 @@ def test_json_the_parser_cannot_hold_is_reported(tmp_path: Path, text: str) -> N
     _write(tmp_path, _documents())
     (tmp_path / "orders.json").write_text(text, encoding="utf-8")
 
-    assert _failure(tmp_path) == "orders.json: malformed JSON."
+    # Depending on the Python build, the parser may or may not report a position.
+    assert re.fullmatch(
+        r"orders\.json: malformed JSON( at line \d+, column \d+)?\.",
+        _failure(tmp_path),
+    )
 
 
 @pytest.mark.parametrize(
